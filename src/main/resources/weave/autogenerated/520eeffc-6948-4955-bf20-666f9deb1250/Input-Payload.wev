@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_520eeffc_6948_4955_bf20_666f9deb1250_Input_Payload = Array<{|  id: Number,   name: String,   age: Number,   gender: String,   course: String,   grade: String|}>
+

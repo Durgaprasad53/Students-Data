@@ -10,9 +10,10 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 	</http:listener-config>
 	<flow name="splunk-deployed-apiFlow" doc:id="b34ea0ef-6466-4494-86c7-99beffa663c9" >
 		<http:listener doc:name="Listener" doc:id="99a90bd4-275f-4d4e-a4c7-774aac1be675" config-ref="HTTP_Listener_config" path="/splunk-api"/>
-		<set-payload value='#[[&#10;  {&#10;    "id": 101,&#10;    "name": "Rahul Sharma",&#10;    "age": 20,&#10;    "gender": "Male",&#10;    "course": "Computer Science",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 102,&#10;    "name": "Priya Reddy",&#10;    "age": 21,&#10;    "gender": "Female",&#10;    "course": "Information Technology",&#10;    "grade": "B"&#10;  },&#10;  {&#10;    "id": 103,&#10;    "name": "Arjun Patel",&#10;    "age": 22,&#10;    "gender": "Male",&#10;    "course": "Electronics",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 104,&#10;    "name": "Sneha Gupta",&#10;    "age": 20,&#10;    "gender": "Female",&#10;    "course": "Mechanical Engineering",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 105,&#10;    "name": "Vikram Singh",&#10;    "age": 23,&#10;    "gender": "Male",&#10;    "course": "Civil Engineering",&#10;    "grade": "C"&#10;  }&#10;]]' doc:name="Set Payload" doc:id="1fcdc26d-07a3-4cbf-803d-7c85ff75f6ed" />
+		<set-payload value='#[[&#10;  {&#10;    "id": 101,&#10;    "name": "Durga",&#10;    "age": 20,&#10;    "gender": "Male",&#10;    "course": "Computer Science",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 102,&#10;    "name": "Priya Reddy",&#10;    "age": 21,&#10;    "gender": "Female",&#10;    "course": "Information Technology",&#10;    "grade": "B"&#10;  },&#10;  {&#10;    "id": 103,&#10;    "name": "Arjun Patel",&#10;    "age": 22,&#10;    "gender": "Male",&#10;    "course": "Electronics",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 104,&#10;    "name": "Sneha Gupta",&#10;    "age": 20,&#10;    "gender": "Female",&#10;    "course": "Mechanical Engineering",&#10;    "grade": "A"&#10;  },&#10;  {&#10;    "id": 105,&#10;    "name": "Vikram Singh",&#10;    "age": 23,&#10;    "gender": "Male",&#10;    "course": "Civil Engineering",&#10;    "grade": "C"&#10;  }&#10;]]' doc:name="Set Payload" doc:id="1fcdc26d-07a3-4cbf-803d-7c85ff75f6ed" />
 		<logger level="INFO" doc:name="Logger" doc:id="954d9a52-bd71-4468-9139-d51c818fadd5" message="#[payload]"/>
-		<logger level="INFO" doc:name="Logger" doc:id="ea6fa6f1-08e9-4313-80f2-34e154d80a3d" message="Log successfully sent to Splunk"/>
+		<flow-ref doc:name="Flow Reference" doc:id="7a73bdfb-a19c-4410-98fa-595867cb8973" name="splunk-deployed-apiSub_Flow"/>
+		<logger level="INFO" doc:name="Logger" doc:id="ea6fa6f1-08e9-4313-80f2-34e154d80a3d" message="#[payload]"/>
 		<ee:transform doc:name="Transform Message" doc:id="b9f98ab7-aa40-4b6c-b60d-a3e579e24436" >
 			<ee:message >
 				<ee:set-payload ><![CDATA[%dw 2.0
@@ -22,4 +23,7 @@ payload]]></ee:set-payload>
 			</ee:message>
 		</ee:transform>
 	</flow>
+	<sub-flow name="splunk-deployed-apiSub_Flow" doc:id="520eeffc-6948-4955-bf20-666f9deb1250" >
+		<http:request doc:name="Request" doc:id="5d32fe31-83f1-4b95-b3a8-a8638471ee8a" url="https://bit-bucket-demo-j267ts.5sc6y6-4.usa-e2.cloudhub.io/bit-bucket"/>
+	</sub-flow>
 </mule>
